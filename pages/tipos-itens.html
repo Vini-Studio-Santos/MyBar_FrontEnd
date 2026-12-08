@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MyBar - Tipos de Itens</title>
+  <link rel="stylesheet" href="../css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="topo__voltar" href="../index.html">← Voltar</a>
+    <h1>Tipos de Itens</h1>
+  </header>
+
+  <main class="conteudo">
+    <div id="mensagem" hidden></div>
+
+    <!-- Pesquisa -->
+    <section class="cartao">
+      <div class="grade-form">
+        <div class="campo">
+          <label for="pesqDescricao">Descrição</label>
+          <input id="pesqDescricao" maxlength="255">
+        </div>
+      </div>
+      <div class="acoes">
+        <button class="btn btn--primario" id="btnPesquisar">Pesquisar</button>
+        <button class="btn btn--sucesso" id="btnNovo">Novo Tipo</button>
+      </div>
+    </section>
+
+    <!-- Tabela -->
+    <div class="tabela-wrap">
+      <table class="tabela">
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Descrição</th>
+            <th>Cozinha?</th>
+            <th class="num">Gorjeta</th>
+            <th>Comandos</th>
+          </tr>
+        </thead>
+        <tbody id="listaTipos"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Formulário (modal) -->
+  <dialog class="modal" id="modalForm">
+    <h2 id="tituloForm">Novo Tipo</h2>
+    <div id="mensagemForm" hidden></div>
+
+    <div class="campo">
+      <label for="codigo">Código*</label>
+      <input id="codigo" data-mascara="digitos4" inputmode="numeric">
+    </div>
+    <div class="campo">
+      <label for="descricao">Descrição*</label>
+      <input id="descricao" maxlength="255">
+    </div>
+    <div class="campo">
+      <label for="gorjeta">Gorjeta (%)*</label>
+      <input id="gorjeta" data-mascara="digitos3" inputmode="numeric" placeholder="10">
+    </div>
+    <div class="campo">
+      <label for="cozinha">Cozinha*</label>
+      <select id="cozinha">
+        <option value="">Selecione...</option>
+        <option value="true">Sim</option>
+        <option value="false">Não</option>
+      </select>
+    </div>
+
+    <div class="acoes">
+      <button class="btn btn--primario" id="btnSalvar">Salvar</button>
+      <button class="btn" id="btnCancelar">Cancelar</button>
+    </div>
+  </dialog>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/mascaras.js"></script>
+  <script src="../js/validacoes.js"></script>
+  <script src="../js/tipo-itens.js"></script>
+</body>
+</html>
