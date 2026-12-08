@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MyBar - Relatório de Contas por Período</title>
+  <link rel="stylesheet" href="../css/estilo.css">
+</head>
+<body>
+
+  <header class="topo">
+    <a class="topo__voltar" href="../index.html">&larr; Voltar</a>
+    <h1>Relatório de Contas por Período</h1>
+  </header>
+
+  <main class="conteudo">
+
+    <div id="mensagem" class="alerta" hidden></div>
+
+    <!-- Período -->
+    <section class="cartao">
+      <div class="grade-form">
+        <div class="campo">
+          <label for="dataInicio">Data inicial*</label>
+          <input type="text" id="dataInicio" data-mascara="data" placeholder="dd/mm/aaaa" inputmode="numeric">
+        </div>
+
+        <div class="campo">
+          <label for="dataFim">Data final*</label>
+          <input type="text" id="dataFim" data-mascara="data" placeholder="dd/mm/aaaa" inputmode="numeric">
+        </div>
+      </div>
+
+      <div class="acoes">
+        <button type="button" class="btn btn--primario" id="btnGerar">Gerar Relatório</button>
+      </div>
+    </section>
+
+    <!-- Resultado (só aparece depois de gerar) -->
+    <div id="resultado" hidden>
+
+      <section class="cartao">
+        <h2>Resumo</h2>
+        <div class="grade-form">
+          <div class="campo">
+            <span class="texto-suave">Total de contas</span>
+            <strong id="totalContas"></strong>
+          </div>
+
+          <div class="campo">
+            <span class="texto-suave">Ticket médio</span>
+            <strong id="ticketMedio"></strong>
+          </div>
+
+          <div class="campo">
+            <span class="texto-suave">Faturamento total</span>
+            <strong id="faturamentoTotal"></strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="cartao">
+        <h2>Detalhamento por tipo de item</h2>
+        <div class="tabela-wrap">
+          <table class="tabela" style="min-width: 0;">
+            <thead>
+              <tr>
+                <th>Tipo</th>
+                <th class="num">Total</th>
+              </tr>
+            </thead>
+            <tbody id="listaTipos"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="cartao">
+        <h2>Formas de pagamento</h2>
+        <div class="tabela-wrap">
+          <table class="tabela" style="min-width: 0;">
+            <thead>
+              <tr>
+                <th>Forma</th>
+                <th class="num">Total</th>
+              </tr>
+            </thead>
+            <tbody id="listaFormas"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/mascaras.js"></script>
+  <script src="../js/validacoes.js"></script>
+  <script src="../js/relatorio.js"></script>
+</body>
+</html>
