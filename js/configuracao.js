@@ -15,7 +15,7 @@ function atualizarFaixaModo(modo) {
     const faixa = document.getElementById("faixaModo");
     faixa.hidden = false;
 
-    if (modo === "ATENDIMENTO") {
+    if (modo === "Atendimento") {
         faixa.className = "faixa-modo faixa-modo--atendimento";
         faixa.textContent = "Modo Atual: Atendimento (Liberado)";
     } else {
@@ -26,12 +26,14 @@ function atualizarFaixaModo(modo) {
 
 function preencherDataHoraAtual() {
     const agora = new Date();
-    const dataISO = agora.toISOString().split("T")[0];
+    const dia = String(agora.getDate()).padStart(2, "0");
+    const mes = String(agora.getMonth() + 1).padStart(2, "0");
+    const dataBR = dia + "/" + mes + "/" + agora.getFullYear();
     const horaAtual = agora.toTimeString().slice(0, 5);
 
-    document.getElementById("dataLiberacao").value = dataISO;
+    document.getElementById("dataLiberacao").value = dataBR;
     document.getElementById("horaLiberacao").value = horaAtual;
-    document.getElementById("dataFechamento").value = dataISO;
+    document.getElementById("dataFechamento").value = dataBR;
     document.getElementById("horaFechamento").value = horaAtual;
 }
 
@@ -39,14 +41,10 @@ async function carregarConfiguracao() {
     try {
         const config = await api(ROTA_CONFIG);
 
-        const masc = config.valorIngressoMasc || config.valor_ingresso_masc;
-        const fem = config.valorIngressoFemin || config.valor_ingresso_femin;
-        const modo = config.modoOperacao || config.modo;
+        document.getElementById("ingressoMasc").value = dinheiroParaCampo(config.valor_ingresso_masc);
+        document.getElementById("ingressoFem").value = dinheiroParaCampo(config.valor_ingresso_femin);
 
-        document.getElementById("ingressoMasc").value = dinheiroParaCampo(masc);
-        document.getElementById("ingressoFem").value = dinheiroParaCampo(fem);
-
-        atualizarFaixaModo(modo);
+        atualizarFaixaModo(config.modo_operacao);
     } catch (erro) {
         mostrarMensagem(erro.message, "erro");
     }
@@ -64,12 +62,12 @@ async function salvarIngresso() {
     }
 
     const dados = {
-        valorIngressoMasc: masc,
-        valorIngressoFemin: fem
+        valor_ingresso_masc: masc,
+        valor_ingresso_femin: fem
     };
 
     try {
-        await api(ROTA_CONFIG + "/ingresso", {
+        await api(ROTA_CONFIG + "/ingressos", {
             method: "PUT",
             body: JSON.stringify(dados)
         });
@@ -85,8 +83,8 @@ async function liberarAtendimentos() {
     const data = document.getElementById("dataLiberacao").value;
     const hora = document.getElementById("horaLiberacao").value;
 
-    if (!data) {
-        mostrarMensagem("Informe a data para liberar os atendimentos.", "erro");
+    if (!dataValida(data)) {
+        mostrarMensagem("Informe uma data válida no formato dd/mm/aaaa.", "erro");
         return;
     }
 
@@ -101,8 +99,7 @@ async function liberarAtendimentos() {
             body: JSON.stringify({ data: data, hora: hora })
         });
 
-        const modo = configAtualizada.modoOperacao || configAtualizada.modo || "ATENDIMENTO";
-        atualizarFaixaModo(modo);
+        atualizarFaixaModo(configAtualizada.modo_operacao);
         mostrarMensagem("Atendimentos liberados! O sistema entrou no modo Atendimento.", "sucesso");
     } catch (erro) {
         mostrarMensagem(erro.message, "erro");
@@ -115,8 +112,8 @@ async function fecharAtendimentos() {
     const data = document.getElementById("dataFechamento").value;
     const hora = document.getElementById("horaFechamento").value;
 
-    if (!data) {
-        mostrarMensagem("Informe a data para fechar os atendimentos.", "erro");
+    if (!dataValida(data)) {
+        mostrarMensagem("Informe uma data válida no formato dd/mm/aaaa.", "erro");
         return;
     }
 
@@ -131,8 +128,7 @@ async function fecharAtendimentos() {
             body: JSON.stringify({ data: data, hora: hora })
         });
 
-        const modo = configAtualizada.modoOperacao || configAtualizada.modo || "GESTAO";
-        atualizarFaixaModo(modo);
+        atualizarFaixaModo(configAtualizada.modo_operacao);
         mostrarMensagem("Atendimentos fechados! O sistema entrou no modo Gestão.", "sucesso");
     } catch (erro) {
         mostrarMensagem(erro.message, "erro");
@@ -143,7 +139,5 @@ document.getElementById("btnSalvarIngresso").addEventListener("click", salvarIng
 document.getElementById("btnLiberar").addEventListener("click", liberarAtendimentos);
 document.getElementById("btnFechar").addEventListener("click", fecharAtendimentos);
 
-document.addEventListener("DOMContentLoaded", function () {
-    preencherDataHoraAtual();
-    carregarConfiguracao();
-});
+preencherDataHoraAtual();
+carregarConfiguracao();
