@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MyBar - Usuários</title>
+  <link rel="stylesheet" href="../css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="topo__voltar" href="../index.html">← Voltar</a>
+    <h1>Usuários</h1>
+  </header>
+
+  <main class="conteudo">
+    <div id="mensagem" hidden></div>
+
+    <!-- Pesquisa -->
+    <section class="cartao">
+      <div class="grade-form">
+        <div class="campo">
+          <label for="pesqNome">Nome</label>
+          <input id="pesqNome" maxlength="255">
+        </div>
+      </div>
+      <div class="acoes">
+        <button class="btn btn--primario" id="btnPesquisar">Pesquisar</button>
+        <button class="btn btn--sucesso" id="btnNovo">Novo Usuário</button>
+      </div>
+    </section>
+
+    <!-- Tabela -->
+    <div class="tabela-wrap">
+      <table class="tabela">
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Nome</th>
+            <th>Tipo</th>
+            <th>Comandos</th>
+          </tr>
+        </thead>
+        <tbody id="listaUsuarios"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Formulário (modal) -->
+  <dialog class="modal" id="modalForm">
+    <h2 id="tituloForm">Novo Usuário</h2>
+    <div id="mensagemForm" hidden></div>
+
+    <div class="campo">
+      <label for="codigo">Código*</label>
+      <input id="codigo" data-mascara="digitos4" inputmode="numeric">
+    </div>
+    <div class="campo">
+      <label for="nome">Nome*</label>
+      <input id="nome" maxlength="255">
+    </div>
+    <div class="campo">
+      <label for="tipo">Tipo*</label>
+      <select id="tipo">
+        <option value="">Selecione...</option>
+        <option value="Administrador">Administrador</option>
+        <option value="Cozinha">Cozinha</option>
+        <option value="Garçom">Garçom</option>
+        <option value="Atendente Balcão">Atendente Balcão</option>
+      </select>
+    </div>
+    <div class="campo">
+      <label for="email">Email*</label>
+      <input id="email" type="email" maxlength="125" placeholder="joao@limao.com">
+    </div>
+    <div class="campo" id="campoSenha">
+      <label for="senha">Senha*</label>
+      <input id="senha" type="password" data-mascara="digitos4" inputmode="numeric" maxlength="4" autocomplete="new-password">
+    </div>
+
+    <div class="acoes">
+      <button class="btn btn--primario" id="btnSalvar">Salvar</button>
+      <button class="btn" id="btnCancelar">Cancelar</button>
+    </div>
+  </dialog>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/mascaras.js"></script>
+  <script src="../js/validacoes.js"></script>
+  <script src="../js/usuarios.js"></script>
+</body>
+</html>

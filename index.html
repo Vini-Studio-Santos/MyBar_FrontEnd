@@ -12,7 +12,7 @@
   </header>
 
   <main class="conteudo">
-    <div id="alerta" class="alerta" hidden></div>   <!--caixinha invisível (hidden) reservada para exibir mensagens de erro ou avisos-->
+    <div id="mensagem" class="alerta" hidden></div>   <!--caixinha invisível (hidden) reservada para exibir mensagens de erro ou avisos-->
 
     <section>
       <h2>Opções do Sistema</h2>
@@ -22,11 +22,13 @@
         <a class="menu-card" href="pages/cozinha.html" data-grupo="atendimento" aria-disabled="false">Controle da Cozinha</a>
         <a class="menu-card" href="pages/entregas.html" data-grupo="atendimento" aria-disabled="false">Controle de Entregas</a>
 
-        <!-- Cards de gestão (livres no Modo Gestão) -->
-        <a class="menu-card" href="pages/cardapio.html" aria-disabled="false">Itens do Cardápio</a>
-        <a class="menu-card" href="pages/tipos-itens.html" aria-disabled="false">Tipos de Itens</a>
+        <!-- Cards de gestão (bloqueados visualmente no Modo Atendimento) -->
+        <a class="menu-card" href="pages/cardapio.html" data-grupo="gestao" aria-disabled="false">Itens do Cardápio</a>
+        <a class="menu-card" href="pages/tipos-itens.html" data-grupo="gestao" aria-disabled="false">Tipos de Itens</a>
+        <a class="menu-card" href="pages/usuarios.html" data-grupo="gestao" aria-disabled="false">Usuários</a>
+
+        <!-- Sempre disponíveis -->
         <a class="menu-card" href="pages/configuracao.html" aria-disabled="false">Configuração do Sistema</a>
-        <a class="menu-card" href="pages/usuarios.html" aria-disabled="false">Usuários</a>
         <a class="menu-card" href="pages/relatorio.html" aria-disabled="false">Relatório</a>
       </nav>
     </section>
