@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MyBar - Edição de Conta</title>
+  <link rel="stylesheet" href="../css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <a href="contas.html" class="topo__voltar">← Voltar</a>
+    <h1 id="titulo-pagina">Gerenciar Conta</h1>
+  </header>
+
+  <main class="conteudo">
+    <div id="alerta" class="alerta" hidden></div>
+
+    <section class="cartao">
+      <form id="form-conta" class="grade-form">
+        
+        <div class="campo">
+          <label for="cpf">CPF *</label>
+          <input type="text" id="cpf" inputmode="numeric" maxlength="14" data-mascara="cpf" required>
+        </div>
+
+        <div class="campo">
+          <label for="nome">Nome do Cliente *</label>
+          <input type="text" id="nome" maxlength="255" required>
+        </div>
+
+        <div class="campo">
+          <label for="celular">Celular *</label>
+          <input type="text" id="celular" inputmode="numeric" maxlength="13" data-mascara="celular" required>
+        </div>
+
+        <fieldset class="campo">
+          <legend>Sexo *</legend>
+          <label><input type="radio" name="sexo" value="M" required> Masculino</label>
+          <label><input type="radio" name="sexo" value="F"> Feminino</label>
+        </fieldset>
+
+        <div class="campo">
+          <label for="data">Data *</label>
+          <input type="date" id="data" required>
+        </div>
+
+        <div class="campo">
+          <label for="hora">Hora *</label>
+          <input type="text" id="hora" inputmode="numeric" maxlength="5" data-mascara="hora" required>
+        </div>
+
+        <div class="campo">
+          <label for="numero">Número da Conta *</label>
+          <input type="text" id="numero" inputmode="numeric" maxlength="3" data-mascara="digitos3" required>
+        </div>
+
+        <div class="campo">
+          <label for="codigoGarcom">Código do Garçom *</label>
+          <input type="text" id="codigoGarcom" inputmode="numeric" maxlength="4" data-mascara="digitos4" required>
+        </div>
+
+        <div class="campo">
+          <label for="senha">Senha do Garçom *</label>
+          <input type="password" id="senha" inputmode="numeric" maxlength="4" data-mascara="digitos4" required autocomplete="new-password">
+        </div>
+
+        <div class="acoes campo--largo">
+          <button type="submit" id="btn-salvar" class="btn btn--primario">Salvar Conta</button>
+          <a href="contas.html" class="btn">Cancelar</a>
+        </div>
+
+      </form>
+    </section>
+  </main>
+
+  <!-- Scripts base  -->
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/mascaras.js"></script>
+  <script src="../js/conta-edicao.js"></script>
+</body>
+</html>

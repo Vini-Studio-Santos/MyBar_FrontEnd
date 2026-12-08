@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MyBar - Itens em Conta</title>
+  <link rel="stylesheet" href="../css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <a href="contas.html" class="topo__voltar">← Contas</a>
+    <h1>Lançamento de Itens</h1>
+  </header>
+
+  <main class="conteudo">
+    <div id="alerta" class="alerta" hidden></div>
+
+    <!-- Informações da Conta (Somente Leitura) -->
+    <section class="cartao">
+      <h2>Dados da Conta</h2>
+      <div class="grade-form">
+        <div class="campo">
+          <label>Número da Conta</label>
+          <input type="text" id="info-numero" readonly>
+        </div>
+        <div class="campo">
+          <label>CPF do Cliente</label>
+          <input type="text" id="info-cpf" readonly>
+        </div>
+        <div class="campo">
+          <label>Nome do Cliente</label>
+          <input type="text" id="info-nome" readonly>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulário para Inserir Novo Item -->
+    <section class="cartao">
+      <h2>Adicionar Item</h2>
+      <form id="form-item" class="grade-form">
+        <div class="campo">
+          <label for="codigo-item">Código do Item *</label>
+          <input type="text" id="codigo-item" inputmode="numeric" maxlength="4" data-mascara="digitos4" required>
+        </div>
+
+        <div class="campo">
+          <label for="descricao">Descrição</label>
+          <input type="text" id="descricao" readonly>
+        </div>
+
+        <div class="campo">
+          <label for="valor">Valor Unitário</label>
+          <input type="text" id="valor" readonly>
+        </div>
+
+        <div class="campo">
+          <label for="quantidade">Quantidade *</label>
+          <input type="text" id="quantidade" inputmode="numeric" maxlength="2" data-mascara="digitos2" value="1" required>
+        </div>
+
+        <div class="campo">
+          <label for="codigo-garcom">Código do Garçom *</label>
+          <input type="text" id="codigo-garcom" inputmode="numeric" maxlength="4" data-mascara="digitos4" required>
+        </div>
+
+        <div class="campo">
+          <label for="senha-garcom">Senha do Garçom *</label>
+          <input type="password" id="senha-garcom" inputmode="numeric" maxlength="4" data-mascara="digitos4" required autocomplete="new-password">
+        </div>
+
+        <div class="acoes campo--largo">
+          <button type="submit" class="btn btn--primario">Inserir na Lista</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Tabela de Itens Pendentes (para salvar) -->
+    <section class="cartao">
+      <h2>Itens Pendentes para Salvar</h2>
+      <div class="tabela-wrap">
+        <table class="tabela">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Descrição</th>
+              <th>Qtd</th>
+              <th>Valor Unit.</th>
+              <th>Ação</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-itens">
+            <!-- Preenchido via JS -->
+          </tbody>
+        </table>
+      </div>
+      <div class="acoes">
+        <button type="button" id="btn-salvar-todos" class="btn btn--sucesso">Salvar Itens na Conta</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal do Administrador para exclusão de itens -->
+  <dialog id="modal-admin" class="modal">
+    <form method="dialog">
+      <h2>Autorização do Administrador</h2>
+      <p>Informe as credenciais de administrador para remover o item.</p>
+
+      <div class="campo">
+        <label for="admin-usuario">Usuário *</label>
+        <input type="text" id="admin-usuario" maxlength="100" autocomplete="off">
+      </div>
+
+      <div class="campo">
+        <label for="admin-senha">Senha *</label>
+        <input type="password" id="admin-senha" maxlength="100" autocomplete="new-password">
+      </div>
+
+      <div class="acoes">
+        <button type="submit" value="cancelar" class="btn" formnovalidate>Cancelar</button>
+        <button type="submit" value="confirmar" class="btn btn--perigo">Confirmar Exclusão</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Scripts base -->
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/mascaras.js"></script>
+  <script src="../js/conta-itens.js"></script>
+</body>
+</html>

@@ -1,0 +1,386 @@
+/* RESET E BASE (Limpeza de padrões do navegador e configurações globais) =========================*/
+
+/* Seleciona todos os elementos da página */
+*, *::before, *::after {
+  /* Garante que bordas e preenchimentos fiquem dentro do tamanho da caixa, evitando que o layout quebre. */
+  box-sizing: border-box;
+}
+
+/* Configurações básicas para a página inteira */
+body {
+  margin: 0; 
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; 
+  font-size: 16px; 
+  line-height: 1.5; 
+  color: var(--texto); 
+  background: var(--fundo); 
+}
+
+/* Deixa todas as imagens responsivas para nunca estourarem a tela */
+img {
+  max-width: 100%;    /* A imagem nunca fica maior que o espaço dela */
+  height: auto;       /* Mantém a proporção correta para não distorcer */
+}
+
+
+/* VARIÁVEIS CSS (Gavetas de cores e tamanhos reutilizáveis) ==================================*/
+:root {
+  /* Cores gerais */
+  --fundo: #f4f5f7;          
+  --superficie: #ffffff;     /* Cor de fundos internos (cartões, caixas) */
+  --texto: #1f2933;          
+  --texto-suave: #52606d;    /* Cor mais clara para legendas ou textos secundários */
+  --borda: #d9dee4;          
+
+  /* Cores de destaque e status */
+  --primaria: #7b2d26;       
+  --primaria-escura: #5c201b;
+  --sucesso: #1f7a4d;        
+  --perigo: #b42318;       
+  --aviso: #b54708;         
+
+  /* Padrões de design */
+  --raio: 8px;               /* Arredondamento padrão dos cantos */
+  --sombra: 0 1px 3px rgba(0, 0, 0, 0.12); /* Sombra suave para dar profundidade */
+}
+
+
+/* COMPONENTES: TOPO, CONTEÚDO E CARTÃO =====================================================*/
+
+/* Barra de cabeçalho no topo da página */
+.topo {
+  display: flex;        /* Organiza os itens lado a lado */
+  align-items: center; 
+  gap: 16px;            /* Espaço entre os elementos do topo */
+  padding: 12px 16px;   /* Espaçamento interno */
+  background: var(--primaria); 
+  color: #fff;
+}
+
+/* Título dentro do topo */
+.topo h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+/* Link de voltar no topo */
+.topo__voltar {
+  color: #fff;
+  text-decoration: none;    /* Remove o sublinhado do link */
+}
+
+/* Container principal que centraliza o conteúdo da página */
+.conteudo {
+  max-width: 1100px;         /* Largura máxima para não esticar demais em monitores grandes */
+  margin: 0 auto;            /* Centraliza na tela */
+  padding: 16px;            
+}
+
+/* Em telas maiores (computador), aumenta o espaçamento interno */
+@media (min-width: 768px) {
+  .conteudo {
+    padding: 32px;
+  }
+}
+
+/* Caixa/Cartão usado para agrupar informações */
+.cartao {
+  background: var(--superficie);      
+  border: 1px solid var(--borda);      
+  border-radius: var(--raio);        
+  box-shadow: var(--sombra);         
+  padding: 16px; 
+  margin-bottom: 16px; 
+}
+
+
+/* FORMULÁRIOS, GRADES E CAMPOS ============================================================== */
+
+/* Grade flexível para organizar campos de formulários automaticamente */
+.grade-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));    /* Cria colunas que se adaptam */
+  gap: 16px;    
+}
+
+/* Organiza o rótulo (label) e o campo de input em coluna */
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* Faz um campo ocupar a largura inteira da grade */
+.campo--largo {
+  grid-column: 1 / -1;
+}
+
+/* Estilo do texto do rótulo do campo */
+.campo label {
+  font-weight: 650;
+  font-size: 14px;
+}
+
+/* Estilo padrão para caixas de texto e seleções */
+input, select {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  font: inherit;        /* Herda a fonte padrão do body */
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: #fff;
+}
+
+/* Ajuste específico para inputs do tipo rádio (bolinhas de marcar) */
+input[type="radio"] {
+  width: auto;
+  min-height: auto;
+  margin-right: 6px;
+}
+
+/* Efeito ao clicar para digitar em um campo */
+input:focus, select:focus {
+  outline: 3px solid rgba(123, 45, 38, 0.35);    /* Cria um contorno colorido */
+  outline-offset: 1px;
+}
+
+/* Estilo para campos desativados ou apenas leitura */
+input:disabled, input[readonly] {
+  background: #eef0f3;
+  color: var(--texto-suave);
+  cursor: not-allowed;           /* Muda o cursor do mouse para "proibido" */
+}
+
+
+/* BOTÕES E BARRA DE AÇÕES =================================================================== */
+
+/* Estilo padrão para botões */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 16px;
+  min-height: 40px;
+  font: inherit;
+  font-weight: 600;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: #fff;
+  color: var(--texto);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+/* Efeito ao passar o mouse por cima do botão (se não estiver desativado) */
+.btn:hover:not(:disabled) {
+  filter: brightness(0.93);    
+}
+
+/* Botão desativado */
+.btn:disabled {
+  opacity: 0.45;         
+  cursor: not-allowed;
+}
+
+.btn--primario {
+  background: var(--primaria);
+  border-color: var(--primaria);
+  color: #fff;
+}
+
+.btn--perigo {
+  background: var(--perigo);
+  border-color: var(--perigo);
+  color: #fff;
+}
+
+.btn--sucesso {
+  background: var(--sucesso);
+  border-color: var(--sucesso);
+  color: #fff;
+}
+
+/* Variação: Botão Pequeno */
+.btn--pequeno {
+  padding: 5px 10px;
+  min-height: 32px;
+  font-size: 14px;
+}
+
+/* Barra que organiza vários botões juntos */
+.acoes {
+  display: flex;
+  flex-wrap: wrap;        /* Se faltar espaço, joga para a linha de baixo */
+  gap: 8px;
+  align-items: center;
+  margin-top: 16px;
+}
+
+
+/* ALERTAS, SELOS DE STATUS E FAIXA DE MODO ==================================================== */
+
+.alerta {
+  padding: 12px 16px;
+  border-radius: var(--raio);
+  border: 1px solid;
+  margin-bottom: 16px;
+}
+
+.alerta--erro {
+  background: #fef3f2;
+  border-color: #fda29b;
+  color: var(--perigo);
+}
+
+.alerta--sucesso {
+  background: #ecfdf3;
+  border-color: #6ce9a6;
+  color: var(--sucesso);
+}
+
+.alerta--info {
+  background: #eff8ff;
+  border-color: #84caff;
+  color: #175cd3;
+}
+
+/* Selos (etiquetas de status arredondadas) */
+.selo {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;  
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Cores específicas para cada tipo de status */
+.selo--solicitado { background: #fff4ed; color: var(--aviso); }
+.selo--recebido   { background: #eff8ff; color: #175cd3; }
+.selo--entregue   { background: #ecfdf3; color: var(--sucesso); }
+.selo--aberta     { background: #ecfdf3; color: var(--sucesso); }
+.selo--fechada    { background: #f2f4f7; color: var(--texto-suave); }
+
+/* Faixa que fica no topo indicando o modo do sistema */
+.faixa-modo {
+  padding: 6px 16px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.faixa-modo--atendimento { background: #ecfdf3; color: var(--sucesso); }
+.faixa-modo--gestao      { background: #fff4ed; color: var(--aviso); }
+
+
+/* TABELA RESPONSIVA ======================================================================== */
+
+/* Cria barra de rolagem lateral se a tabela for grande demais para a tela */
+.tabela-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  background: var(--superficie);
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;  /* Junta as bordas das células */
+  min-width: 640px;
+}
+
+/* Espaçamento e linhas das células da tabela */
+.tabela th, .tabela td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--borda);
+  white-space: nowrap;
+}
+
+/* Cabeçalho da tabela */
+.tabela thead th {
+  background: #f2f4f7;
+  font-size: 14px;
+}
+
+/* Efeito ao passar o mouse em cima de uma linha da tabela */
+.tabela tbody tr:hover {
+  background: #fafafa;
+}
+
+/* Alinha números à direita nas colunas de valores */
+.tabela .num {
+  text-align: right;
+}
+
+/* Organiza comandos/botões dentro de uma célula da tabela */
+.tabela .comandos {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+
+/* MODAL (Janela pop-up nativa do navegador) =================================================== */
+.modal {
+  width: min(92vw, 420px);
+  border: none;
+  border-radius: var(--raio);
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Fundo escurecido que fica atrás da janela modal */
+.modal::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.modal h2 {
+  margin-top: 0;
+}
+
+.modal .campo {
+  margin-bottom: 12px;
+}
+
+
+/* MENU PRINCIPAL EM CARDS  =================================================================== */
+.menu-grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.menu-card {
+  display: block;
+  padding: 20px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  text-decoration: none;
+  color: inherit;
+  box-shadow: var(--sombra);
+}
+
+/* Destaca a borda do cartão ao passar o mouse */
+.menu-card:hover {
+  border-color: var(--primaria);
+}
+
+/* Desativa o clique no cartão se o atributo aria-disabled for verdadeiro */
+.menu-card[aria-disabled="true"] {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+
+/* UTILITÁRIOS =================================================================================== */
+
+/* Esconde completamente qualquer elemento da página */
+[hidden] {
+  display: none !important;
+}
+
+.texto-suave {
+  color: var(--texto-suave);
+}
