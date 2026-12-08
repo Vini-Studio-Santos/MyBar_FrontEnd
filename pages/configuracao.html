@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyBar - Configuração do Sistema</title>
+  <link rel="stylesheet" href="../css/estilo.css">
+</head>
+<body>
+
+  <div id="faixaModo" class="faixa-modo" hidden></div>
+
+  <header class="topo">
+    <a href="../index.html" class="topo__voltar">← Voltar</a>
+    <h1>Configuração do Sistema</h1>
+  </header>
+
+  <main class="conteudo">
+    <div id="mensagem" hidden></div>
+
+    <section class="cartao">
+      <h2>Valor de Ingresso</h2>
+      <div class="grade-form">
+        <div class="campo">
+          <label for="ingressoMasc">Ingresso Masculino*</label>
+          <input id="ingressoMasc" type="text" data-mascara="dinheiro" inputmode="numeric" required>
+        </div>
+        <div class="campo">
+          <label for="ingressoFem">Ingresso Feminino*</label>
+          <input id="ingressoFem" type="text" data-mascara="dinheiro" inputmode="numeric" required>
+        </div>
+      </div>
+      <div class="acoes">
+        <button class="btn btn--primario" id="btnSalvarIngresso">Salvar</button>
+      </div>
+    </section>
+
+    <section class="cartao">
+      <h2>Liberação de Atendimentos</h2>
+      <div class="grade-form">
+        <div class="campo">
+          <label for="dataLiberacao">Data*</label>
+          <input id="dataLiberacao" type="date" required>
+        </div>
+        <div class="campo">
+          <label for="horaLiberacao">Hora*</label>
+          <input id="horaLiberacao" type="text" data-mascara="hora" inputmode="numeric" placeholder="20:05" required>
+        </div>
+      </div>
+      <div class="acoes">
+        <button class="btn btn--sucesso" id="btnLiberar">Liberar Atendimentos</button>
+      </div>
+    </section>
+
+    <section class="cartao">
+      <h2>Fechamento de Atendimentos</h2>
+      <div class="grade-form">
+        <div class="campo">
+          <label for="dataFechamento">Data*</label>
+          <input id="dataFechamento" type="date" required>
+        </div>
+        <div class="campo">
+          <label for="horaFechamento">Hora*</label>
+          <input id="horaFechamento" type="text" data-mascara="hora" inputmode="numeric" placeholder="20:05" required>
+        </div>
+      </div>
+      <div class="acoes">
+        <button class="btn btn--perigo" id="btnFechar">Fechar Atendimentos</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/mascaras.js"></script>
+  <script src="../js/validacoes.js"></script>
+  <script src="../js/configuracao.js"></script>
+</body>
+</html>
