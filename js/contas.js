@@ -111,7 +111,7 @@ tbody.addEventListener("click", async function (evento) {
     } else if (acao === "alterar") {
         window.location.href = "conta-edicao.html?id=" + id;
     } else if (acao === "lancar") {
-        window.location.href = "conta-items.html?id=" + id;
+        window.location.href = "conta-itens.html?id=" + id;
     } else if (acao === "fechar") {
         window.location.href = "conta-fechamento.html?id=" + id;
     }
