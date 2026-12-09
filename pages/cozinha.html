@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MyBar - Controle da Cozinha</title>
+  <link rel="stylesheet" href="../css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="topo__voltar" href="../index.html">← Voltar</a>
+    <h1>Controle da Cozinha</h1>
+  </header>
+
+  <main class="conteudo">
+    <div id="mensagem" class="alerta" hidden></div>
+
+    <section class="cartao">
+      <h2>Pesquisa por Contas</h2>
+      <form id="form-pesquisa-cozinha" class="grade-form">
+        <div class="campo">
+          <label for="pesqNumeroConta">Número Conta</label>
+          <input type="text" id="pesqNumeroConta" inputmode="numeric" maxlength="4" data-mascara="digitos4">
+        </div>
+
+        <div class="campo">
+          <label for="pesqStatus">Status</label>
+          <select id="pesqStatus">
+            <option value="">Todos</option>
+            <option value="Solicitado">Solicitado</option>
+            <option value="Recebido">Recebido</option>
+            <option value="Entregue">Entregue</option>
+          </select>
+        </div>
+
+        <div class="acoes campo--largo">
+          <button type="submit" class="btn btn--primario">Pesquisar</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="tabela-wrap">
+      <table class="tabela">
+        <thead>
+          <tr>
+            <th>Conta</th>
+            <th>Tipo</th>
+            <th>Descrição</th>
+            <th class="num">Qtd</th>
+            <th>Data e Hora</th>
+            <th>Status</th>
+            <th>Comandos</th>
+          </tr>
+        </thead>
+        <tbody id="tabela-cozinha"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/mascaras.js"></script>
+  <script src="../js/validacoes.js"></script>
+  <script src="../js/cozinha.js"></script>
+</body>
+</html>

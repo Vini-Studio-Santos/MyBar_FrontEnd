@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MyBar - Controle de Entregas</title>
+  <link rel="stylesheet" href="../css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="topo__voltar" href="../index.html">← Voltar</a>
+    <h1>Controle de Entregas</h1>
+  </header>
+
+  <main class="conteudo">
+    <div id="mensagem" class="alerta" hidden></div>
+
+    <section class="cartao">
+      <h2>Pesquisar Pedidos</h2>
+      <form id="form-pesquisa-entregas" class="grade-form">
+        <div class="campo">
+          <label for="pesqNumeroConta">Conta</label>
+          <input type="text" id="pesqNumeroConta" inputmode="numeric" maxlength="4" data-mascara="digitos4">
+        </div>
+
+        <div class="campo">
+          <label for="pesqCliente">Cliente</label>
+          <input type="text" id="pesqCliente" maxlength="255">
+        </div>
+
+        <div class="acoes campo--largo">
+          <button type="submit" class="btn btn--primario">Pesquisar</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="tabela-wrap">
+      <table class="tabela">
+        <thead>
+          <tr>
+            <th>Conta</th>
+            <th>Tipo</th>
+            <th>Descrição</th>
+            <th class="num">Qtd</th>
+            <th>Data e Hora</th>
+            <th>Status</th>
+            <th>Comandos</th>
+          </tr>
+        </thead>
+        <tbody id="tabela-entregas"></tbody>
+      </table>
+    </div>
+
+    <section class="cartao" id="secao-registrar-entrega">
+      <h2>Registrar Entrega</h2>
+      <form id="form-registrar-entrega" class="grade-form" novalidate>
+        <div class="campo campo--largo">
+          <label for="pedidoSelecionado">Pedido Selecionado para Entrega*</label>
+          <input type="text" id="pedidoSelecionado" readonly placeholder="Clique em Entregar em um pedido recebido acima">
+        </div>
+
+        <div class="campo">
+          <label for="codigoGarcom">Código Garçom*</label>
+          <input type="text" id="codigoGarcom" inputmode="numeric" maxlength="4" data-mascara="digitos4">
+        </div>
+
+        <div class="campo">
+          <label for="nomeGarcom">Nome Garçom</label>
+          <input type="text" id="nomeGarcom" readonly>
+        </div>
+
+        <div class="campo">
+          <label for="codigoAtendente">Código Atendente*</label>
+          <input type="text" id="codigoAtendente" inputmode="numeric" maxlength="4" data-mascara="digitos4">
+        </div>
+
+        <div class="campo">
+          <label for="senhaAtendente">Senha Atendente*</label>
+          <input type="password" id="senhaAtendente" inputmode="numeric" maxlength="4" data-mascara="digitos4" autocomplete="new-password">
+        </div>
+
+        <div class="acoes campo--largo">
+          <button type="submit" class="btn btn--sucesso">Registrar Entrega</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/mascaras.js"></script>
+  <script src="../js/validacoes.js"></script>
+  <script src="../js/entregas.js"></script>
+</body>
+</html>

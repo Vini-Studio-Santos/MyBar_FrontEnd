@@ -8,19 +8,18 @@
 </head>
 <body>
   <header class="topo">
-    <a href="../index.html" class="topo__voltar">← Menu</a>
+    <a href="../index.html" class="topo__voltar">← Voltar</a>
     <h1>Registro de Contas</h1>
   </header>
 
   <main class="conteudo">
-    <div id="alerta" class="alerta" hidden></div>
+    <div id="mensagem" class="alerta" hidden></div>
 
-    <!-- Bloco de Pesquisa -->
     <section class="cartao">
       <h2>Pesquisa de Contas</h2>
       <form id="form-pesquisa" class="grade-form">
         <div class="campo">
-          <label for="numero">Número da conta</label>
+          <label for="numero">Número da Conta</label>
           <input type="text" id="numero" inputmode="numeric" maxlength="4" data-mascara="digitos4">
         </div>
 
@@ -37,46 +36,40 @@
         <div class="campo">
           <label for="aberta">Aberta?</label>
           <select id="aberta">
-            <option value="true">Sim</option>
+            <option value="">Todas</option>
+            <option value="true" selected>Sim</option>
             <option value="false">Não</option>
           </select>
         </div>
 
         <div class="acoes campo--largo">
           <button type="submit" class="btn btn--primario">Pesquisar</button>
-          <a href="conta-edicao.html" class="btn">Nova Conta</a>
+          <a href="conta-edicao.html" class="btn btn--sucesso">Nova Conta</a>
         </div>
       </form>
     </section>
 
-    <!-- Bloco de Listagem (Tabela) -->
-    <section class="cartao">
-      <h2>Contas Encontradas</h2>
-      <div class="tabela-wrap">
-        <table class="tabela">
-          <thead>
-            <tr>
-              <th>CPF</th>
-              <th>Nome</th>
-              <th>Celular</th>
-              <th>Número</th>
-              <th>Aberta?</th>
-              <th>Comandos</th>
-            </tr>
-          </thead>
-          <tbody id="tabela-contas">
-            <!-- Linhas preenchidas dinamicamente pelo JavaScript -->
-          </tbody>
-        </table>
-      </div>
-    </section>
+    <div class="tabela-wrap">
+      <table class="tabela">
+        <thead>
+          <tr>
+            <th>CPF</th>
+            <th>Nome</th>
+            <th>Celular</th>
+            <th>Número</th>
+            <th>Aberta?</th>
+            <th>Comandos</th>
+          </tr>
+        </thead>
+        <tbody id="tabela-contas"></tbody>
+      </table>
+    </div>
   </main>
 
-  <!-- Scripts base carregados na ordem correta -->
   <script src="../js/config.js"></script>
   <script src="../js/api.js"></script>
-  <script src="../js/utils.js"></script>
   <script src="../js/mascaras.js"></script>
+  <script src="../js/validacoes.js"></script>
   <script src="../js/contas.js"></script>
 </body>
 </html>

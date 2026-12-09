@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MyBar - Fechamento de Conta</title>
+  <link rel="stylesheet" href="../css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <a href="contas.html" class="topo__voltar">← Voltar</a>
+    <h1>Fechamento de Conta</h1>
+  </header>
+
+  <main class="conteudo">
+    <div id="mensagem" class="alerta" hidden></div>
+
+    <section class="cartao">
+      <h2>Resumo da Conta</h2>
+      <div class="grade-form">
+        <div class="campo">
+          <label for="numero">Número*</label>
+          <input type="text" id="numero" readonly>
+        </div>
+
+        <div class="campo">
+          <label for="cpf">CPF*</label>
+          <input type="text" id="cpf" readonly>
+        </div>
+
+        <div class="campo">
+          <label for="nome">Nome*</label>
+          <input type="text" id="nome" readonly>
+        </div>
+
+        <div class="campo">
+          <label for="valor-total">Valor Total*</label>
+          <input type="text" id="valor-total" readonly>
+        </div>
+
+        <div class="campo">
+          <label for="total-pagamentos">Total de Pagamentos*</label>
+          <input type="text" id="total-pagamentos" readonly>
+        </div>
+
+        <div class="campo">
+          <label for="saldo-restante">Saldo Restante</label>
+          <input type="text" id="saldo-restante" readonly>
+        </div>
+      </div>
+    </section>
+
+    <section class="cartao" id="secao-pagamento">
+      <h2>Lançar Pagamento</h2>
+      <form id="form-pagamento" class="grade-form" novalidate>
+        <div class="campo">
+          <label for="valor-pago">Valor Pago*</label>
+          <input type="text" id="valor-pago" data-mascara="dinheiro" inputmode="numeric" placeholder="R$ 0,00">
+        </div>
+
+        <div class="campo">
+          <label for="forma-pagamento">Forma de Pagamento*</label>
+          <select id="forma-pagamento">
+            <option value="">Selecione...</option>
+            <option value="Crédito">Crédito</option>
+            <option value="Débito">Débito</option>
+            <option value="Pix">Pix</option>
+            <option value="Espécie">Espécie</option>
+            <option value="Entrega de Itens">Entrega de Itens</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="codigo-garcom">Código Garçom*</label>
+          <input type="text" id="codigo-garcom" inputmode="numeric" maxlength="4" data-mascara="digitos4">
+        </div>
+
+        <div class="campo">
+          <label for="senha-garcom">Senha*</label>
+          <input type="password" id="senha-garcom" inputmode="numeric" maxlength="4" data-mascara="digitos4" autocomplete="new-password">
+        </div>
+
+        <div class="acoes campo--largo">
+          <button type="submit" id="btn-inserir-pagamento" class="btn btn--primario">Inserir</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="cartao">
+      <h2>Itens na Conta</h2>
+      <div class="tabela-wrap">
+        <table class="tabela">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Descrição</th>
+              <th class="num">Quantidade</th>
+              <th class="num">Valor</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-itens-fechamento"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="cartao">
+      <h2>Pagamentos</h2>
+      <div class="tabela-wrap">
+        <table class="tabela">
+          <thead>
+            <tr>
+              <th>Forma</th>
+              <th class="num">Valor</th>
+              <th>Comandos</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-pagamentos"></tbody>
+        </table>
+      </div>
+      <div class="acoes">
+        <button type="button" id="btn-concluir-fechamento" class="btn btn--sucesso">Concluir Fechamento</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="modal-admin" class="modal">
+    <h2>Confirmação de Exclusão de Pagamento</h2>
+    <div id="mensagem-modal" class="alerta" hidden></div>
+
+    <div class="campo">
+      <label for="admin-usuario">Usuário*</label>
+      <input type="text" id="admin-usuario" maxlength="100" autocomplete="off">
+    </div>
+
+    <div class="campo">
+      <label for="admin-senha">Senha*</label>
+      <input type="password" id="admin-senha" maxlength="100" autocomplete="new-password">
+    </div>
+
+    <div class="acoes">
+      <button type="button" id="btn-confirmar-exclusao" class="btn btn--perigo">Confirmar</button>
+      <button type="button" id="btn-cancelar-exclusao" class="btn">Cancelar</button>
+    </div>
+  </dialog>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/mascaras.js"></script>
+  <script src="../js/validacoes.js"></script>
+  <script src="../js/conta-fechamento.js"></script>
+</body>
+</html>
